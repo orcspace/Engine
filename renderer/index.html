@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Engine — панель агентов</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><strong class="brand">Engine</strong><span class="chip">Локальная панель · 0.1.0</span></header>
+  <main>
+    <section class="intro">
+      <p class="small">WORKSPACE</p>
+      <h1>Панель агентов</h1>
+      <p>Назначай задачи агентам и веди статусы вручную. Запуск агентов пока не подключён.</p>
+    </section>
+    <div class="grid">
+      <aside class="panel">
+        <h2>Проекты</h2>
+        <label for="project">Активная папка</label>
+        <div class="inline"><select id="project"></select><button id="pick" type="button">Добавить</button></div>
+        <p id="path" class="path"></p>
+        <h2>Агенты</h2>
+        <form id="add-agent">
+          <label for="agent-name">Имя профиля</label>
+          <div class="inline"><input id="agent-name" required maxlength="80" placeholder="Например, Astra"><button>Добавить</button></div>
+        </form>
+        <ul id="agents"></ul>
+      </aside>
+      <section class="panel">
+        <h2>Задачи проекта</h2>
+        <form id="add-task">
+          <fieldset id="task-fields">
+            <label for="task-title">Что сделать?</label>
+            <input id="task-title" required maxlength="200" placeholder="Название задачи">
+            <label for="assignee">Кому назначить</label>
+            <div class="inline"><select id="assignee" required></select><button>Создать</button></div>
+          </fieldset>
+        </form>
+        <ul id="tasks"></ul>
+        <p id="empty"></p>
+      </section>
+    </div>
+    <p id="feedback" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
